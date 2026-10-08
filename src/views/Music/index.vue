@@ -49,47 +49,84 @@
 
     <div class="lrc-container">
       <div class="panel-tabs">
-        <button type="button" :class="{ active: music.panel.value === 'lyrics' }"
-          @click="music.panel.value = 'lyrics'">歌词</button>
+        <button type="button" :class="{ active: music.panel.value === 'lyrics' }" @click="music.panel.value = 'lyrics'">
+          <span>歌词</span>
+        </button>
         <button type="button" :class="{ active: music.panel.value === 'comment' }"
-          @click="music.panel.value = 'comment'">评论</button>
+          @click="music.panel.value = 'comment'">
+          <span>评论</span>
+        </button>
       </div>
-
-      <div class="lrc-tab" :class="{ faded: music.panel.value !== 'lyrics' }">
-        <div v-if="!music.lrcs.value.length" class="lrc active">
+      <div class="lrc-tab" v-if="!music.currentSong.value">
+        <div class="lrc active">
           <span>{{ music.currentSong.value ? '暂无歌词' : '请从下方选单中选择歌曲' }}</span>
         </div>
-        <div v-else class="lrc" v-for="(l, i) in music.lrcs.value" :key="'lrc-' + i"
-          :class="[(i == music.currentIdx.value) ? 'active' : 'inactive']"
-          :style="{ '--r': `${music.currentIdx.value - i}` }">
-          <span>{{ l.content || "..." }}</span>
+      </div>
+      <div v-else>
+        <div class="lrc-tab" :class="{ faded: music.panel.value !== 'lyrics' }">
+          <div v-if="!music.lrcs.value.length" class="lrc active">
+            <span>{{ music.currentSong.value ? '暂无歌词' : '请从下方选单中选择歌曲' }}</span>
+          </div>
+          <div v-else class="lrc" v-for="(l, i) in music.lrcs.value" :key="'lrc-' + i"
+            :class="[(i == music.currentIdx.value) ? 'active' : 'inactive']"
+            :style="{ '--r': `${music.currentIdx.value - i}` }">
+            <span>{{ l.content || "..." }}</span>
+          </div>
+        </div>
+
+        <div class="comment-panel" :class="{ faded: music.panel.value !== 'comment' }">
+          <div class="comment-inner" v-if="music.currentSong.value">
+            <div class="comment-head">
+              <span class="comment-label">评论</span>
+              <h3>{{ music.currentSong.value.title || '未知歌曲' }}</h3>
+              <p class="comment-sub">{{ music.currentSong.value.artist || '未知歌手' }}</p>
+            </div>
+            <p class="comment-text">{{ music.currentSong.value.comment || '这首歌暂无评论信息' }}</p>
+            <dl class="meta-grid">
+              <div v-if="music.currentSong.value.album">
+                <dt>专辑</dt>
+                <dd>{{ music.currentSong.value.album }}</dd>
+              </div>
+              <div v-if="music.currentSong.value.year">
+                <dt>年份</dt>
+                <dd>{{ music.currentSong.value.year }}</dd>
+              </div>
+              <div v-if="music.currentSong.value.track">
+                <dt>曲目号</dt>
+                <dd>{{ music.currentSong.value.track }}</dd>
+              </div>
+              <div v-if="music.currentSong.value.genre">
+                <dt>流派</dt>
+                <dd>{{ music.currentSong.value.genre }}</dd>
+              </div>
+              <div v-if="music.currentSong.value.composer">
+                <dt>作曲家</dt>
+                <dd>{{ music.currentSong.value.composer }}</dd>
+              </div>
+              <div v-if="music.currentSong.value.bpm">
+                <dt>BPM</dt>
+                <dd>{{ music.currentSong.value.bpm }}</dd>
+              </div>
+              <div v-if="music.currentSong.value.mood">
+                <dt>Mood</dt>
+                <dd>{{ music.currentSong.value.mood }}</dd>
+              </div>
+              <div v-if="music.currentSong.value.featuring">
+                <dt>Featuring</dt>
+                <dd>{{ music.currentSong.value.featuring }}</dd>
+              </div>
+              <div v-if="music.currentSong.value.copyright">
+                <dt>版权</dt>
+                <dd>{{ music.currentSong.value.copyright }}</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="comment-empty" v-else>请从下方选单中选择歌曲</div>
         </div>
       </div>
 
-      <div class="comment-panel" :class="{ faded: music.panel.value !== 'comment' }">
-        <div class="comment-inner" v-if="music.currentSong.value">
-          <div class="comment-head">
-            <span class="comment-label">评论</span>
-            <h3>{{ music.currentSong.value.title || '未知歌曲' }}</h3>
-            <p class="comment-sub">{{ music.currentSong.value.artist || '未知歌手' }}</p>
-          </div>
-          <p class="comment-text">{{ music.currentSong.value.comment || '这首歌暂无评论信息' }}</p>
-          <dl class="meta-grid">
-            <div v-if="music.currentSong.value.album"><dt>专辑</dt><dd>{{ music.currentSong.value.album }}</dd></div>
-            <div v-if="music.currentSong.value.year"><dt>年份</dt><dd>{{ music.currentSong.value.year }}</dd></div>
-            <div v-if="music.currentSong.value.track"><dt>曲目号</dt><dd>{{ music.currentSong.value.track }}</dd></div>
-            <div v-if="music.currentSong.value.genre"><dt>流派</dt><dd>{{ music.currentSong.value.genre }}</dd></div>
-            <div v-if="music.currentSong.value.composer"><dt>作曲家</dt><dd>{{ music.currentSong.value.composer }}</dd></div>
-            <div v-if="music.currentSong.value.bpm"><dt>BPM</dt><dd>{{ music.currentSong.value.bpm }}</dd></div>
-            <div v-if="music.currentSong.value.mood"><dt>Mood</dt><dd>{{ music.currentSong.value.mood }}</dd></div>
-            <div v-if="music.currentSong.value.featuring"><dt>Featuring</dt><dd>{{ music.currentSong.value.featuring }}</dd></div>
-            <div v-if="music.currentSong.value.copyright"><dt>版权</dt><dd>{{ music.currentSong.value.copyright }}</dd></div>
-          </dl>
-        </div>
-        <div class="comment-empty" v-else>请从下方选单中选择歌曲</div>
-      </div>
     </div>
-    <MusicMenu></MusicMenu>
+    <MusicMenu style="position: absolute;z-index: 100;"></MusicMenu>
   </div>
 </template>
 <script lang="ts" setup>
@@ -157,7 +194,7 @@ const music = {
     })
     if (music.mode == 'canvas')
       music.initCanvas()
-    music.initEffects()
+    // music.initEffects()
   },
   initCanvas() {
     if (!music.canvas) return
@@ -421,18 +458,33 @@ onUnmounted(() => {
   }
 
   @keyframes drift-a {
-    0% { transform: translate3d(0, 0, 0) scale(1); }
-    100% { transform: translate3d(6vw, 8vh, 0) scale(1.15); }
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    100% {
+      transform: translate3d(6vw, 8vh, 0) scale(1.15);
+    }
   }
 
   @keyframes drift-b {
-    0% { transform: translate3d(0, 0, 0) scale(1.1); }
-    100% { transform: translate3d(-8vw, -6vh, 0) scale(.92); }
+    0% {
+      transform: translate3d(0, 0, 0) scale(1.1);
+    }
+
+    100% {
+      transform: translate3d(-8vw, -6vh, 0) scale(.92);
+    }
   }
 
   @keyframes drift-c {
-    0% { transform: translate3d(0, 0, 0) scale(.95); }
-    100% { transform: translate3d(-5vw, -9vh, 0) scale(1.2); }
+    0% {
+      transform: translate3d(0, 0, 0) scale(.95);
+    }
+
+    100% {
+      transform: translate3d(-5vw, -9vh, 0) scale(1.2);
+    }
   }
 
   .canvas-container {
@@ -443,7 +495,8 @@ onUnmounted(() => {
 
   .album-container {
     width: 700px;
-    height: 700px;
+    // height: 700px;
+    height: auto;
     display: flex;
     flex-direction: column;
     z-index: 10;
@@ -575,14 +628,18 @@ onUnmounted(() => {
   .panel-tabs {
     position: absolute;
     top: -8vh;
-    right: 2vw;
+    right: calc(2vw - 100px);
     display: flex;
+    flex-direction: column;
     gap: 6px;
     z-index: 40;
+    width: 100px;
 
     button {
       cursor: pointer;
-      padding: 4px 16px;
+      max-width: 20px;
+      height: 20px;
+      // padding: 4px 16px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, .22);
       background: rgba(255, 255, 255, .06);
@@ -591,10 +648,25 @@ onUnmounted(() => {
       letter-spacing: .2rem;
       backdrop-filter: blur(6px);
       transition: color .25s, border-color .25s, background-color .25s;
+      border-radius: 50%;
+      margin-left: 0;
+      align-self: flex-start;
+
+      span {
+        opacity: 0;
+        font-size: 2rem;
+      }
 
       &:hover {
         color: #fff;
         border-color: rgba(113, 220, 247, .6);
+
+        // border-radius: 10px;
+        // max-width: 100px;
+        // transition: max-width 1s ease;
+        span {
+          // opacity: 1;
+        }
       }
 
       &.active {
@@ -615,7 +687,8 @@ onUnmounted(() => {
     align-self: flex-start;
     align-items: center;
     height: 120vh;
-    transition: opacity .4s ease, visibility .4s;
+    transition: opacity .4s ease, visibility .1s;
+    transition-delay: 0, .4s;
 
     &.faded {
       opacity: 0;
@@ -698,7 +771,7 @@ onUnmounted(() => {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px 22px;
 
-      > div {
+      >div {
         display: flex;
         gap: 10px;
         align-items: baseline;

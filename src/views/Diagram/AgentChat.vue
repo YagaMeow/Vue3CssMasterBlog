@@ -845,7 +845,7 @@ async function scrollToBottom(smooth = true): Promise<void> {
   padding: 8px 10px;
   max-height: 190px;
   overflow-y: auto;
-  border-radius: 9px;
+  border-radius: 3px;
   border-left: 2px solid rgba(140, 190, 240, 0.4);
   background: rgba(12, 20, 30, 0.7);
   font-size: 11.5px;

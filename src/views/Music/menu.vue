@@ -29,7 +29,7 @@
 
   <div class="card-container _fullscreen" @contextmenu="menu.closeexpand" v-show="menu.if_expand.value"
     :class="{ 'show': menu.if_expand.value }">
-    <div class="empty" v-if="!menu.songs.value.length">还没有歌曲，点击上传按钮添加吧</div>
+    <div class="empty" v-if="!menu.songs.value.length">「空空如也」</div>
     <div class="card" v-for="(song, i) in menu.songs.value" :key="song.id"
       :class="{ active: i === menu.currentIndex.value }" @click="menu.handleSelect(i)">
       <img :src="menu.cover(song)" alt="" @error="menu.coverError($event)">
@@ -270,7 +270,6 @@ const menu = {
   },
   hide() {
     if (menu.animator?.isActive()) return
-    menu.killCardTimelines()
     menu.animator = gsap.timeline().to(menu.cards, {
       scale: .8,
       opacity: 0,
@@ -279,6 +278,7 @@ const menu = {
       scale: 1,
       duration: 0,
       onComplete: () => {
+        menu.killCardTimelines()
         menu.if_expand.value = false
       }
     })
@@ -472,13 +472,15 @@ onUnmounted(() => {
   align-items: center;
   padding: 0 20%;
   gap: 30px;
+  z-index: 50;
 
   .empty {
     color: #fff;
-    font-size: 1.5rem;
+    font-size: 3rem;
     margin: 0 auto;
     letter-spacing: .2rem;
     opacity: .8;
+    font-family: 'Swei';
   }
 
   .card {
