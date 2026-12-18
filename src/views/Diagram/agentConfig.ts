@@ -23,7 +23,7 @@ export const AGENT_CONFIG_KEY = 'diagram-agent-config'
 
 export const DEFAULT_AGENT_CONFIG: AgentConfig = {
   token:
-    'pat_N9SgiIlrl6KTcmcELvdiH7r5QiZohxhGtlYWXd0oeHMNjHTlk7LrdQXOqlIJ4IMU',
+    'pat_obIZ8emKj0PX1MSI63PBQSX0vL46FwxCR2RIHBn8wb45DTnXppzuLK08SK4T6MtQ',
   baseURL: 'https://api.coze.cn',
   botId: '7693335830416769024',
   userId: '123456789',

@@ -12,7 +12,7 @@
 </template>
 <script setup lang="ts">
 import { onMounted, onUnmounted } from 'vue'
-import gsap, { random } from 'gsap'
+import gsap from 'gsap'
 import ASCIIbg from './ScrollPage/ASCIIbg.vue'
 
 defineOptions({

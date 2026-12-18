@@ -367,8 +367,8 @@ export class DiagramRenderer {
     if (!w || !h) return
     const s = clamp(Math.min(w / (WORLD_X1 - WORLD_X0), h / (WORLD_Y1 - WORLD_Y0)) * 0.92, MIN_SCALE, MAX_SCALE)
     this.view.scale = s
-    this.view.x = w / 2 - ((WORLD_X0 + WORLD_X1) / 2) * s
-    this.view.y = h / 2 - ((WORLD_Y0 + WORLD_Y1) / 2) * s
+    this.view.x = w / 2 - ((WORLD_X1 + WORLD_X0) / 2) * s
+    this.view.y = h / 2 - ((WORLD_Y1 + WORLD_Y0) / 2) * s
     this.emitScale()
     this.requestRender()
   }
@@ -543,6 +543,7 @@ export class DiagramRenderer {
     }
     if (e.pointerType !== 'mouse') return
     const p = this.localPoint(e)
+    console.log(p.x,p.y)
     const device = this.deviceAt(p.x, p.y)
     const id = device ? device.id : null
     if (id !== this.hoverId) {
@@ -604,7 +605,7 @@ export class DiagramRenderer {
     push('220kV Ⅱ 母', WORLD_X0 + 80, GEOM[220].bus2Y - 30, fontBig, COLOR.bus220, 'left', 'middle')
     push('110kV Ⅰ 母', WORLD_X0 + 80, GEOM[110].bus1Y - 30, fontBig, COLOR.bus110, 'left', 'middle')
     push('110kV Ⅱ 母', WORLD_X0 + 80, GEOM[110].bus2Y - 30, fontBig, COLOR.bus110, 'left', 'middle')
-    push('35kV 母线', GEOM[35].busX0, GEOM[35].busY - 30, fontBig, COLOR.bus35, 'left', 'middle')
+    push('110kV 母线', GEOM[35].busX0, GEOM[35].busY - 30, fontBig, COLOR.bus35, 'left', 'middle')
 
     for (const bay of this.model.bays220) {
       if (bay.kind === 'line') push(bay.name, bay.x, GEOM[220].term + 30, fontMid, COLOR.label)
@@ -619,9 +620,9 @@ export class DiagramRenderer {
     }
 
     push('110kV 主变间隔', TR110_X - 70, TR110_QF_Y - 20, fontSmall, COLOR.label, 'left', 'middle')
-    push('35kV 主变间隔', TR35_X + 25, TR35_QF_Y - 20, fontSmall, COLOR.label, 'left', 'middle')
+    push('110kV 主变间隔', TR35_X + 25, TR35_QF_Y - 20, fontSmall, COLOR.label, 'left', 'middle')
     push('220kV 母线分段', SEG_X, SEG_Y + 30, fontTiny, COLOR.label)
-    push('35kV 母线分段', SEG35_X, GEOM[35].busY + 34, fontTiny, COLOR.label)
+    push('110kV 母线分段', SEG35_X, GEOM[35].busY + 34, fontTiny, COLOR.label)
     push('主变 1', TR_X - 100, TR_Y - 40, '16px system-ui, "Microsoft YaHei", sans-serif', COLOR.label)
     push('高', TR_H_CENTER.x, TR_H_CENTER.y - TR_R - 40, fontTiny, COLOR.label, 'center', 'middle')
     push('中', TR_M_CENTER.x - TR_R - 40, TR_M_CENTER.y, fontTiny, COLOR.label, 'center', 'middle')
@@ -683,13 +684,13 @@ export class DiagramRenderer {
     const en = this.isEnergized
 
     /* 世界坐标网格（一次构建，随手势缩放平移） */
-    for (let x = WORLD_X0-500; x <= WORLD_X1 + 2500; x += 100) {
+    for (let x = WORLD_X0; x <= WORLD_X1; x += 100) {
       grid.moveTo(x, WORLD_Y0)
       grid.lineTo(x, WORLD_Y1)
     }
     for (let y = WORLD_Y0; y <= WORLD_Y1; y += 100) {
-      grid.moveTo(WORLD_X0-500, y)
-      grid.lineTo(WORLD_X1+2500, y)
+      grid.moveTo(WORLD_X0, y)
+      grid.lineTo(WORLD_X1, y)
     }
 
     /* 母线 */
@@ -826,12 +827,12 @@ export class DiagramRenderer {
 
     ctx.setTransform(1, 0, 0, 1, 0, 0)
     ctx.clearRect(0, 0, canvas.width, canvas.height)
-    ctx.setTransform(
-      this.dpr * this.view.scale, 0,
-      0, this.dpr * this.view.scale,
-      this.dpr * this.view.x,
-      this.dpr * this.view.y
-    )
+      ctx.setTransform(
+        this.dpr * this.view.scale, 0,
+        0, this.dpr * this.view.scale,
+        this.dpr * this.view.x,
+        this.dpr * this.view.y
+      )
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
     ctx.globalAlpha = 1

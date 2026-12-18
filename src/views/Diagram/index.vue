@@ -1099,7 +1099,7 @@ onBeforeUnmount(() => {
   font-size: 11.5px;
   color: #9dc0dd;
   &.left {
-    transform: translate(-360px);
+    transform: translate(-360px,-50px);
   }
 
   .lg {

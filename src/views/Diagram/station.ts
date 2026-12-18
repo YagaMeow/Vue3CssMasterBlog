@@ -176,10 +176,10 @@ export const TR35_QF_H = 50
 export const TR35_GND_Y = 1080
 
 /** 世界包围盒 */
-export const WORLD_X0 = -400
-export const WORLD_X1 = 2100
-export const WORLD_Y0 = -160
-export const WORLD_Y1 = 3100
+export const WORLD_X0 = -500
+export const WORLD_X1 = 4400
+export const WORLD_Y0 = -500
+export const WORLD_Y1 = 2500
 
 export const MIN_SCALE = 0.12
 export const MAX_SCALE = 6
